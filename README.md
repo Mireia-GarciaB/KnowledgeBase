@@ -38,9 +38,9 @@ The application is currently under development. Its structure, functionality, an
 
 ## Roadmap
 
-- [ x] Set up the Laravel application.
-- [ x] Establish the initial project structure.
-- [ x] Implement basic article management.
+- [x] Set up the Laravel application.
+- [x] Establish the initial project structure.
+- [x] Implement basic article management.
 - [ ] Add categories and tags.
 - [ ] Implement search functionality.
 - [ ] Add Markdown support.
