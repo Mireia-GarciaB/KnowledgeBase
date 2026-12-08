@@ -1,28 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Knowledge Base</title>
-</head>
-<body>
-    <main>
-        <h1>Knowledge Base</h1>
-
-        <form action="{{ route('pages.index') }}" method="GET">
-            <label for="q">Search pages</label>
-            <input id="q" name="q" type="search" value="{{ $q }}">
-            <button type="submit">Search</button>
-        </form>
-
-        @forelse ($pages as $page)
-            <article>
-                <h2>{{ $page->title }}</h2>
-                <p>{{ \Illuminate\Support\Str::limit(strip_tags($page->body), 200) }}</p>
-            </article>
-        @empty
-            <p>No pages found.</p>
-        @endforelse
-    </main>
-</body>
-</html>
+<x-layout title="Pàgines">
+    <h1 class="text-2xl font-bold mb-4">
+        {{ $q ? "Resultats per «{$q}»" : 'Continguts' }}
+    </h1>
+    <div class="breadcrumbs text-sm">
+        <ul>
+            @forelse ($pages as $page)
+                <li><a href="{{ route('pages.show', $page) }}">{{ $page->title }}</a></li>
+            @empty
+                <li class="p-4">
+                    No hi ha cap pàgina.
+                    <a class="link" href="{{ route('pages.create') }}">Crea la primera</a>.
+                </li>
+            @endforelse
+        </ul>
+    </div>
+</x-layout>

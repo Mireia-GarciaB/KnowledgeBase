@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Pagerevision extends Model
+class PageRevision extends Model
 {
     protected $fillable = ['body'];
     public function page()

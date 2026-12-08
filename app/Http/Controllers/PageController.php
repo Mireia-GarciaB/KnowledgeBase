@@ -75,7 +75,7 @@ class PageController extends Controller
         // Carrega les revisions d'una sola vegada per evitar consultes addicionals.
         $page->load('revisions');
 
-        return view('pages.edit', compact('page '));
+        return view('pages.show', compact('page'));
     }
 
     /**
@@ -93,11 +93,18 @@ class PageController extends Controller
     public function update(Request $request, Page $page)
     {
         // Valida el títol i el cos, excloent la pàgina actual de la comprobació per no repetir el títol.
+        
         $data = $request->validate([
-            'title' => ['required', 'string', 'max 150',
-                Rule::unique('pages', 'title')->ignore($page->id)],
+            'title' => ['required', 'string', 'max:150',
+                Rule::unique('pages', 'title')->ignore($page->getKey())],
             'body' => 'required|string',
+            
         ]);
+        $page->update($data);
+
+        return redirect()
+            ->route('pages.show', $page)
+            ->with('status', 'Pàgina actualitzada correctament.');
     }
 
     /**
