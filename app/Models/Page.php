@@ -20,7 +20,7 @@ class Page extends Model
     {
         static::creating(function (Page $page) {
             //Genera un slug a partir del títol de la pàgina abans de crear-la a la base de dades.
-            $page->slug = Str($page->title);
+            $page->slug = Str::slug($page->title);
         });
     }
     //Cada pagina te moles revisions, retorna la última revisió de la pàgina.
@@ -37,7 +37,7 @@ class Page extends Model
             $slug = Str::slug($title); //guarda el nom indicat
             //Si la pagina exsteix, redirigeix a la pàgina, si no, redirigeix a la pàgina de creació.
             $url = Page::where('slug', $slug)->exists() ? route('pages.show', $slug) : route('pages.create', ['title' => $title]);
-            return "[{title}]($url)";
+            return "[$title]($url)";
         }, $this->body);
         return Str::markdown($withLinks, ['html_input' => 'strip', 'allow_unsafe_links' => false]); //Evita html/JS malición
     }
